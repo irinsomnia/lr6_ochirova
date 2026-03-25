@@ -20,16 +20,16 @@ from sympy import *
 
 k, T, C, L = symbols("k C T L")
 # линейный способ
-C_ost = 1000000  # сумма изменена на 1000000
+C_ost = 20000  # сумма изменена на 1000000
 Am_lst = []
 C_ost_lst = []
-for i in range(15):  # Диапазон изменён на 15
+for i in range(6):  # Диапазон изменён на 15
     Am = (C - L) / T
     C_ost -= Am.subs(
-        {C: 1000000, T: 15, L: 0}
+        {C: 20000, T: 6, L: 0}
     )  # Диапазон изменён на 15, сумма изменена на 1000000
     Am_lst.append(
-        round(Am.subs({C: 1000000, T: 15, L: 0}), 2)
+        round(Am.subs({C: 20000, T: 6, L: 0}), 2)
     )  # Диапозон изменён на 15, сумма изменена на 1000000
     C_ost_lst.append(round(C_ost, 2))
 
@@ -38,16 +38,16 @@ print("C_ost_lst:", C_ost_lst)
 
 # способ уменьшаемого остатка
 Aj = 0
-C_ost = 1000000  # сумма изменена на 1000000
+C_ost = 20000  # сумма изменена на 1000000
 Am_lst_2 = []
 C_ost_lst_2 = []
-for i in range(15):  # Диапазон изменён на 15
+for i in range(6):  # Диапазон изменён на 15
     Am = k * 1 / T * (C - Aj)
     C_ost -= Am.subs(
-        {C: 1000000, T: 15, L: 0, k: 2}
+        {C: 20000, T: 6, L: 0, k: 2}
     )  # Диапазон изменён на 15, сумма изменена на 1000000
     Am_lst_2.append(
-        round(Am.subs({C: 1000000, T: 15, L: 0, k: 2}), 2)
+        round(Am.subs({C: 20000, T: 6, L: 0, k: 2}), 2)
     )  # Диапозон изменён на 15, сумма изменена на 1000000
     Aj += Am
     C_ost_lst_2.append(round(C_ost, 2))
@@ -59,7 +59,7 @@ print("C_ost_lst_2:", C_ost_lst_2)
 # Контейнер табличного вывода
 import pandas as pd
 
-Y = range(1, 16)  # Диапазон изменён на 16
+Y = range(1, 7)  # Диапазон изменён на 16
 table1 = list(zip(Y, C_ost_lst, Am_lst))
 table2 = list(zip(Y, C_ost_lst_2, Am_lst_2))
 tfame = pd.DataFrame(table1, columns=["Y", "C_ost_lst", "Am_lst"])
@@ -83,9 +83,9 @@ plt.savefig("chart8.png")
 plt.figure()
 vals = Am_lst
 labels = [
-    str(x) for x in range(1, 16)
+    str(x) for x in range(1, 7)
 ]  # 2 вопрос: что значит эта строчка Ответ: эта строчка создаёт список строк от 1 до 15
-explode = (0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1)
+explode = (0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1)
 fig, ax = plt.subplots()
 ax.pie(
     vals,
@@ -101,8 +101,8 @@ plt.savefig("chart9.png")
 
 plt.figure()
 vals = Am_lst_2
-labels = [str(x) for x in range(1, 16)]
-explode = (0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1)
+labels = [str(x) for x in range(1, 7)]
+explode = (0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1)
 fig, ax = plt.subplots()
 ax.pie(
     vals,
