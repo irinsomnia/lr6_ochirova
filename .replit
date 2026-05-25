@@ -1,23 +1,55 @@
-entrypoint = "main.py"
-modules = ["python-3.11"]
+
+# 1. Блок настройки точки входа (entrypoint) и модулей Python
+
+entrypoint = "main.py"         # Определяет главный файл, который запускается при старте
+modules = ["python-3.11"]      # Указывает, какие модули/интерпретаторы доступны (Python 3.11)
+
+
+# 2. Блок конфигурации Nix-пакетов (системные зависимости окружения)
 
 [nix]
-channel = "stable-25_05"
-packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "pkg-config", "qhull", "tcl", "tk"]
+channel = "stable-25_05"       # Канал Nixpkgs 
+packages = [                   # Список системных пакетов, необходимых для работы микросервиса
+    "cairo",                   # Для работы с векторной графикой
+    "ffmpeg-full",             # Для обработки мультимедиа
+    "freetype",                # Шрифтовой движок, часто используется matplotlib
+    "ghostscript",             # Для обработки PostScript/PDF
+    "glibcLocales",            # Локали для корректной работы текста в графиках
+    "gobject-introspection",   # Используется GTK для рендеринга графики
+    "gtk3",                    # Графическая библиотека
+    "pkg-config",              # Утилита для сборки пакетов и поиска библиотек
+    "qhull",                   # Библиотека для вычислительной геометрии
+    "tcl", "tk"                # Tcl/Tk — используется некоторыми бэкендами matplotlib (TkAgg)
+]
+
+
+# 3. Блок настройки unit-тестирования
 
 [unitTest]
-language = "python3"
+language = "python3"           # Указывает язык для тестирования (фреймворк по умолчанию из Replit)
+
+
+# 4. Блок управления импортом из GitHub
 
 [gitHubImport]
-requiredFiles = [".replit", "replit.nix"]
+requiredFiles = [".replit", "replit.nix"]   # Файлы, которые обязательно загружать из репозитория
+
+
+# 5. Блок конфигурации развертывания (deployment)
 
 [deployment]
-run = ["python3", "main.py"]
-deploymentTarget = "cloudrun"
+run = ["python3", "main.py"]               # Команда для запуска микросервиса
+deploymentTarget = "cloudrun"             # Целевая платформа: Cloud Run
+
+
+# 6. Блок режима агента (для Replit Agent / пользовательские настройки)
 
 [agent]
 expertMode = true
 
-[userenv]
 
-[userenv.shared]
+# 7. Блок пользовательского окружения (пустой, зарезервирован для будущих настроек)
+
+[userenv]                      # Переменные окружения пользователя — не определены
+
+[userenv.shared]               # Общие переменные окружения — также пустой
